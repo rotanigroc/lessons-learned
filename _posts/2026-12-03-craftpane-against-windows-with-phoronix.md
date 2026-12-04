@@ -44,7 +44,7 @@ Numbers from the dashboard's own queries, laptop on bare metal, CraftPane 0.1.97
 
 The score of 21 looks bad, and it is not the headline. It comes from two groups of rows: file I/O and Win32 calls. The CPU-bound programs are at par. Here is every row:
 
-![Horizontal bar chart of CraftPane speed as a percentage of Windows for each test. Unbuffered file reads are 134 to 242 percent, Win32 Sleep(1) 124 percent, Lua loops, primesieve, Lua sort and crafty 96 to 106 percent, file writes 13 to 86 percent, Win32 calls mostly 0.6 to 40 percent, Lua fread 14, Lua strings 3 and Lua fwrite 1 percent. Five warm file reads are 4 to 12 percent and marked as a design choice. Eight tests do not run, and the GL test ran but its session failed the timing check.](/assets/posts/craftpane-pts/01-percent-of-windows.webp)
+![Horizontal bar chart of CraftPane speed as a percentage of Windows for each test. Unbuffered file reads are 134 to 242 percent, Win32 Sleep(1) 124 percent, Lua loops, primesieve, Lua sort and crafty 96 to 106 percent, file writes 13 to 86 percent, Win32 calls mostly 0.6 to 40 percent, Lua fread 14, Lua strings 3 and Lua fwrite 1 percent. Five warm file reads are 4 to 12 percent and marked as a design choice. Eight tests do not run, and the GL test ran but its session failed the timing check.]({{ '/assets/posts/craftpane-pts/01-percent-of-windows.webp' | relative_url }})
 
 The PTS profiles and the CPU-bound cases:
 
@@ -125,7 +125,7 @@ It was not the code. Before every session a small control benchmark of my own (C
 
 The control failed by 30 percent. The laptop's i7 has a 2.2 GHz base clock and a 3.2 GHz one-core turbo. CraftPane never asked for anything, so it ran at the base clock, while Windows on its High performance power plan used the turbo. It took three kernel changes to match it:
 
-![Bar chart of the control benchmark's integer score as a percentage of Windows across four builds: 69 percent at 2.2 GHz with no P-state request, 91 percent at 2.9 GHz after asking for turbo, 95 percent at 3.1 GHz with deep C-states for idle CPUs, and 101 percent at 3.2 GHz with tickless idle, inside the 3 percent band of the control gate.](/assets/posts/craftpane-pts/02-control-gate.webp)
+![Bar chart of the control benchmark's integer score as a percentage of Windows across four builds: 69 percent at 2.2 GHz with no P-state request, 91 percent at 2.9 GHz after asking for turbo, 95 percent at 3.1 GHz with deep C-states for idle CPUs, and 101 percent at 3.2 GHz with tickless idle, inside the 3 percent band of the control gate.]({{ '/assets/posts/craftpane-pts/02-control-gate.webp' | relative_url }})
 
 | Change | One busy core ran at | Control, integer |
 |---|---|---|
