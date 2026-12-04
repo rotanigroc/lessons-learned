@@ -2,7 +2,7 @@
 title: "CraftPane Against Windows: Benchmarking a Hobby OS with the Phoronix Test Suite"
 date: 2026-12-03 17:30:00 -0600
 tags: [craftpane]
-corgi: investigating
+corgi: analyzing-charts
 tldr:
   - "I now run real Phoronix Test Suite profiles on CraftPane and the same programs on Windows 10 on the same laptop, and a Grafana board shows CraftPane as a percentage of Windows."
   - "32 of the 41 tests in the Windows baseline give a result on CraftPane. CPU-bound tests are now within 5 percent of Windows or ahead; file writes, Lua's string and file cases, most Win32 calls, and eight tests that do not run are the gaps."

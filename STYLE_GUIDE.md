@@ -62,13 +62,13 @@ Both sit on the header rule and can be mixed across posts.
 | `success` | Waving a checkmark flag | A drill, test or rollout that passed | Disaster-recovery drill |
 | `planning` | Hard hat, clipboard with a flowchart | Rehearsals, runbooks, plans written before the change | Rebuild test |
 | `waiting` | Chin in paws beside an hourglass | Stuck queues, hangs, things that never finish | Taming the *arr stack |
-| `investigating` | Magnifying glass under a question mark | Open questions, digging for a cause | CraftPane against Windows |
+| `investigating` | Magnifying glass under a question mark | Open questions, digging for a cause | (none yet) |
 | `panicking` | Shocked beside a smoking, sparking PC | Something just broke, live incidents | (none yet) |
 | `flashlight` | Shining a light into a dusty, cobwebbed PC | Legacy systems, old hardware, archaeology | (none yet) |
 | `idea` | Looking up at a lit light bulb | A trick or insight that made it click | A style guide for Nano Banana |
 | `coffee` | Sipping a steaming mug | Calm wrap-ups, quiet maintenance, "it just works" | (none yet) |
 | `cheering` | Both paws up among sparkles | Wins, launches, milestones | CraftPane runs DOOM |
-| `analyzing-charts` | Magnifying glass over bar charts and a dashboard | Benchmarks, measurements, results compared side by side | (none yet) |
+| `analyzing-charts` | Magnifying glass over bar charts and a dashboard | Benchmarks, measurements, results compared side by side | CraftPane against Windows |
 | `lifting` | Straining under a barbell, sweating | Heavy lifts: big migrations, hard upgrades, load tests | (none yet) |
 | `treadmill` | Running on a treadmill | Loops and retries, soak tests, work that runs in place | (none yet) |
 | `stopwatch` | Coach with stopwatch and clipboard | Timing, latency, measuring before and after | (none yet) |
