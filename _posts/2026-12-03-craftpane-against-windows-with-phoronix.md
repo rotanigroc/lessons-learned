@@ -5,7 +5,7 @@ tags: [craftpane]
 corgi: investigating
 tldr:
   - "I now run real Phoronix Test Suite profiles on CraftPane and the same programs on Windows 10 on the same laptop, and a Grafana board shows CraftPane as a percentage of Windows."
-  - "23 of the 29 tests in the Windows baseline run on CraftPane. CPU-bound tests are now within 5 percent of Windows or ahead; file writes, Lua's string and file cases, and six programs that do not start are the gaps."
+  - "32 of the 41 tests in the Windows baseline give a result on CraftPane. CPU-bound tests are now within 5 percent of Windows or ahead; file writes, Lua's string and file cases, most Win32 calls, and eight tests that do not run are the gaps."
   - "The first numbers were 30 percent slow for a reason that had nothing to do with the code under test: CraftPane never asked the CPU for turbo. A control benchmark caught it, and three kernel changes took the clock from 2.2 to 3.2 GHz."
   - "Run a control benchmark first, and do not trust any other number until it matches the reference."
 ---
@@ -37,14 +37,14 @@ Numbers from the dashboard's own queries, laptop on bare metal, CraftPane 0.1.97
 
 | Stat | Value |
 |---|---|
-| Tests in the Windows baseline | 29 |
-| Tests that give a result on CraftPane | 23 |
-| Geometric-mean score of the tests that run (Windows = 100) | 43.3 |
+| Tests in the Windows baseline | 41 |
+| Tests that give a result on CraftPane | 32 |
+| Geometric-mean score of the tests that run (Windows = 100) | 20.7 |
 | Sessions marked invalid | 1 |
 
-The score of 43 looks bad, and it is not the headline. Most of it comes from a handful of file I/O rows. Here is every row:
+The score of 21 looks bad, and it is not the headline. It comes from two groups of rows: file I/O and Win32 calls. The CPU-bound programs are at par. Here is every row:
 
-![Horizontal bar chart of CraftPane speed as a percentage of Windows for each test. Unbuffered file reads are 134 to 242 percent, Lua loops, primesieve, Lua sort and crafty are 96 to 106 percent, file writes are 13 to 86 percent, Lua fread 14, Lua strings 3 and Lua fwrite 1 percent. Five warm file reads are 4 to 12 percent and marked as a design choice. Six tests do not run.](/assets/posts/craftpane-pts/01-percent-of-windows.webp)
+![Horizontal bar chart of CraftPane speed as a percentage of Windows for each test. Unbuffered file reads are 134 to 242 percent, Win32 Sleep(1) 124 percent, Lua loops, primesieve, Lua sort and crafty 96 to 106 percent, file writes 13 to 86 percent, Win32 calls mostly 0.6 to 40 percent, Lua fread 14, Lua strings 3 and Lua fwrite 1 percent. Five warm file reads are 4 to 12 percent and marked as a design choice. Eight tests do not run, and the GL test ran but its session failed the timing check.](/assets/posts/craftpane-pts/01-percent-of-windows.webp)
 
 The PTS profiles and the CPU-bound cases:
 
@@ -71,7 +71,23 @@ File I/O (FBENCH, 16 MiB file):
 | unbuffered random read 4 KiB | 25.1 | 33.6 | 134 |
 | warm reads (5 cases) | 826 to 4,596 | 34 to 245 | 4 to 12 (by design) |
 
-And the six that give no number at all:
+Win32 calls (W32BENCH, my own timer for single Windows calls; Windows rows run in the logged-on desktop session):
+
+| Case | Windows | CraftPane | % of Windows |
+|---|---|---|---|
+| Sleep(1) at a 1 ms timer period (sleeps/s) | 511 | 636 | 124 |
+| VirtualAlloc and first touch (MB/s) | 4,363 | 1,730 | 40 |
+| process start to exit (procs/s) | 178 | 25.6 | 14 |
+| mutex wait and release (ops/s) | 2.68M | 288k | 11 |
+| thread create and join (threads/s) | 13,506 | 1,001 | **7** |
+| StretchDIBits 320x240 to 640x480 (frames/s) | 9,248 | 662 | **7** |
+| heap alloc and free (ops/s) | 11.2M | 136k | **1.2** |
+| SendMessage round trip (msgs/s) | 12.2M | 97,818 | **0.8** |
+| event ping-pong (trips/s) | 170,824 | 1,000 | **0.6** |
+
+The GL triangle test (400 frames through the Mesa software renderer, the same DLL on both sides) gives 63.6 fps on Windows and 64.5 on CraftPane. The CraftPane session fails its timing check (below), so the board leaves that bar out.
+
+And the eight that give no number at all:
 
 | Test | Why it does not run on CraftPane |
 |---|---|
@@ -80,8 +96,10 @@ And the six that give no number at all:
 | jpegxl, ospray | They need the Universal C Runtime (`ucrtbase.dll`), which CraftPane does not provide yet. |
 | iozone | A Cygwin build: 172 functions it imports are missing, starting with `ADVAPI32!AccessCheck`. |
 | FBENCH raw volume read | Opening a whole volume (`\\.\C:`) is not supported. |
+| Win32 PostMessage round trip | CraftPane has `PostMessageW` but not `PostMessageA`. |
+| Win32 BitBlt fill | `CreateCompatibleDC` (and the GDI calls around it) are missing. |
 
-A seventh, LuxCoreRender, fails on Windows too (a DLL its package does not ship), so it is in neither count.
+One more, LuxCoreRender, fails on Windows too (a DLL its package does not ship), so it is in neither count.
 
 ## The biggest differences, and why
 
@@ -92,6 +110,10 @@ A seventh, LuxCoreRender, fails on Windows too (a DLL its package does not ship)
 **Small writes and Lua's file cases, 1 to 14 percent.** Same root area (the file write path, no cache), different sizes. Lua's `fwrite` writes a 64 MiB file 8 times: 0.2 seconds on Windows, about 25 seconds on CraftPane. The exact cause is not yet known; the gap report points at the file system and write path, and the counters around each run are recorded for when I dig in.
 
 **Lua strings, 3 percent.** Lua's string case builds and joins many short strings. It is all CPU and memory, no files. It runs 50 seconds on CraftPane against about 1.5 on Windows. The cause is not yet known. The suspects are the C runtime string functions and the heap, both CraftPane's own, but no profile has been taken of this row yet.
+
+**Win32 waits, 0.6 and 7 percent.** Event ping-pong and thread create-and-join both sit at almost exactly 1,000 per second on CraftPane. That is the scheduler's 1 ms tick: a woken thread waits for the next tick before it runs. Windows does 170,824 trips a second, so it is not waiting for a tick. `Sleep(1)` is the one Win32 row above Windows: CraftPane wakes after about 1.57 ms, Windows after about 1.96 ms.
+
+**Heap, SendMessage and drawing, 0.8 to 7 percent.** Not yet known. These are CraftPane's own heap, message and GDI paths, and none of them has been profiled yet.
 
 **Everything CPU-bound, 96 to 106 percent.** That was not true a day ago. The next section is why.
 
@@ -141,6 +163,8 @@ run the control first -> gate within 3% of Windows -> only then compare the rest
 | A long run line hung the QEMU leg | The harness waited for the echo of an 88-character command, which the terminal had wrapped over two rows | Join wrapped echoes; stop at once on a cut line |
 | The first push overwrote its own `test` label | A Pushgateway grouping label replaces the pushed label of the same name | Group by `pts_group`, keep `test` as data |
 | Two Windows builds in one baseline | Windows Update ran between two sessions on consecutive days | Every Windows row carries the full build number, and the board shows both |
+| A GUI benchmark on Windows over SSH never saw a desktop | SSH programs run in session 0, which has no desktop | GUI rows run as a scheduled task in the logged-on user's session, with autologon set up for the run and removed after it |
+| The DOOM timedemo on Windows aborted after about 1,000 frames | The DOOM back end calls `SwapBuffers` after each frame on a window with no OpenGL format. Windows then loads `opengl32.dll`, and from the benchmark folder it found the Mesa copy staged there for the GL test. With Windows' own copy it does not abort, but each frame waits about 60 ms | No DOOM number on either side yet: the bench build will drop the `SwapBuffers` call, and CraftPane must send a GUI program's output back over SSH |
 | The "newest" result was the biggest one | `last_over_time` over a range picks a value per series, and `max` then picks the largest build | Comparison panels use an instant read of the newest value |
 
 One thing is open: the GL triangle test reports 6.2 seconds of benchmark time against 9.0 seconds of kernel run time, so the wall check marks it invalid. Cause not yet known.
@@ -159,5 +183,6 @@ The dashboard is generated by a script in the CraftPane repository, not clicked 
 - **Benchmark against the same machine.** A Windows install on the same laptop gave every CraftPane number a meaning. Published numbers from other machines would have hidden the turbo problem entirely.
 - **Run a control first, and gate on it.** A loop with no OS calls tells you whether the machine itself is the same. Here it caught a 30 percent error before I blamed the wrong code.
 - **Check the timer before you trust the timing.** Four of the gotchas were clocks: the wall time, the performance counter, `clock()`, and a guest clock that ran fast.
-- **Let the benchmarks pick the next work.** The gaps are now concrete: file writes, Lua strings, AVX state, the Universal C Runtime. Each one has a card and a number to beat.
-- **Show what does not run.** Six zero bars say more about where CraftPane is than the 23 bars that do run.
+- **Let the benchmarks pick the next work.** The gaps are now concrete: file writes, Lua strings, the 1 ms wake-up, AVX state, the Universal C Runtime. Each one has a card and a number to beat.
+- **Show what does not run.** Eight zero bars say more about where CraftPane is than the 32 bars that do run.
+- **Know what your benchmark loads.** The DOOM timedemo on Windows measured a GL swap from a DLL it picked up from its own folder, not DOOM.
