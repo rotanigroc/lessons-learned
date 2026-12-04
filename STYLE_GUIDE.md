@@ -68,6 +68,24 @@ Both sit on the header rule and can be mixed across posts.
 | `idea` | Looking up at a lit light bulb | A trick or insight that made it click | A style guide for Nano Banana |
 | `coffee` | Sipping a steaming mug | Calm wrap-ups, quiet maintenance, "it just works" | (none yet) |
 | `cheering` | Both paws up among sparkles | Wins, launches, milestones | CraftPane runs DOOM |
+| `analyzing-charts` | Magnifying glass over bar charts and a dashboard | Benchmarks, measurements, results compared side by side | (none yet) |
+| `lifting` | Straining under a barbell, sweating | Heavy lifts: big migrations, hard upgrades, load tests | (none yet) |
+| `treadmill` | Running on a treadmill | Loops and retries, soak tests, work that runs in place | (none yet) |
+| `stopwatch` | Coach with stopwatch and clipboard | Timing, latency, measuring before and after | (none yet) |
+| `flexing` | Flexing among sparkles | Hardening, more capacity, a system that got stronger | (none yet) |
+| `jump-rope` | Skipping rope, grinning | Drills and routine practice | (none yet) |
+| `worn-out` | Panting with a towel and water bottle | Long slogs, marathon debugging sessions | (none yet) |
+| `tuning-gauge` | Wrench on a sparking speed gauge | Performance tuning, turning knobs for speed | (none yet) |
+| `pc-build` | Working inside an open water-cooled PC | Hardware builds and upgrades, new machines | (none yet) |
+| `rocket-boost` | Turbo badge beside a launching rocket | Big speedups, caches, fast launches | (none yet) |
+| `fixing-gear` | Mechanic's visor, fixing a gear among bolts | Repairs, fixing broken automation | (none yet) |
+| `trophy-chart` | Trophy beside a rising chart, confetti | Records and wins backed by numbers | (none yet) |
+| `new-year` | Party hat, confetti, noisemaker | Year-in-review and annual wrap-ups | (none yet) |
+| `valentines` | Heart-shaped chocolate box, floating hearts | Tools you love, February posts | (none yet) |
+| `fourth-of-july` | Sparkler, US flag, fireworks | Independence: leaving a cloud service, self-hosting; July posts | (none yet) |
+| `halloween` | Witch hat, jack-o'-lantern | Spooky legacy code, October posts | (none yet) |
+| `thanksgiving` | Pilgrim hat, drumstick, pumpkin pie | Thank-you posts, credits to projects, November posts | (none yet) |
+| `christmas` | Santa hat, decorated tree, gift | December posts, gifts and holiday-season builds | (none yet) |
 
 When two poses fit, choose the one that matches the post's title. When none fits well, use `at-the-laptop` or `coffee`
 and add a new pose later (section 6).
@@ -122,7 +140,8 @@ These follow the asset guide's colours and outline rules, adapted to a blog head
 
 The cut-outs in this repo were made from the error-page badges this way, with the status digits and caption cropped off.
 The stickers came from the two reaction sheets (`Reaction-Sheet-1.png`, `Reaction-Sheet-2.png`); full-size keyed copies
-of all twelve are in `Rotanigroc-PixelCorgi/stickers/`.
+of all twelve are in `Rotanigroc-PixelCorgi/stickers/`. Three more sheets (fitness, performance and US holidays, 2026-12-04) were cut with `cut.py`; full-size keyed
+copies of those eighteen are also in `Rotanigroc-PixelCorgi/stickers/`.
 
 ## 7. Post layout: TL;DR first, details folded
 
