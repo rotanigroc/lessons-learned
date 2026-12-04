@@ -64,3 +64,60 @@ flashlight:
 success:
   width: 233
   alt: "Pixel-art corgi in rainbow glasses and headphones, waving a green checkmark flag"
+analyzing-charts:
+  width: 264
+  alt: "Pixel-art corgi in rainbow glasses and headphones, studying bar charts and a dashboard through a magnifying glass"
+# Fitness stickers.
+lifting:
+  width: 314
+  alt: "Pixel-art corgi in rainbow glasses and headphones, straining to lift a heavy barbell, sweating"
+treadmill:
+  width: 292
+  alt: "Pixel-art corgi in rainbow glasses and headphones, running hard on a treadmill"
+stopwatch:
+  width: 190
+  alt: "Pixel-art corgi in rainbow glasses and headphones, holding a stopwatch and a clipboard like a coach"
+flexing:
+  width: 224
+  alt: "Pixel-art corgi in rainbow glasses and headphones, flexing both arms among sparkles"
+jump-rope:
+  width: 181
+  alt: "Pixel-art corgi in rainbow glasses and headphones, skipping rope with a big grin"
+worn-out:
+  width: 243
+  alt: "Pixel-art corgi in rainbow glasses and headphones, panting with a towel round its neck beside a water bottle"
+# Performance stickers.
+tuning-gauge:
+  width: 297
+  alt: "Pixel-art corgi in rainbow glasses and headphones, turning a wrench on a sparking speed gauge"
+pc-build:
+  width: 284
+  alt: "Pixel-art corgi in rainbow glasses and headphones, working inside an open water-cooled PC"
+rocket-boost:
+  width: 255
+  alt: "Pixel-art corgi in rainbow glasses and headphones, holding a turbo badge beside a launching rocket"
+fixing-gear:
+  width: 239
+  alt: "Pixel-art corgi in rainbow glasses, headphones and a visor, fixing a gear among loose bolts"
+trophy-chart:
+  width: 239
+  alt: "Pixel-art corgi in rainbow glasses and headphones, cheering beside a trophy and a rising chart in confetti"
+# Holiday stickers.
+new-year:
+  width: 225
+  alt: "Pixel-art corgi in rainbow glasses and headphones, in a party hat blowing a noisemaker among confetti"
+valentines:
+  width: 269
+  alt: "Pixel-art corgi in rainbow glasses and headphones, holding a heart-shaped box of chocolates among hearts"
+fourth-of-july:
+  width: 253
+  alt: "Pixel-art corgi in rainbow glasses and headphones, waving a sparkler beside a small US flag and fireworks"
+halloween:
+  width: 241
+  alt: "Pixel-art corgi in rainbow glasses, headphones and a witch hat, beside a carved jack-o'-lantern"
+thanksgiving:
+  width: 246
+  alt: "Pixel-art corgi in rainbow glasses, headphones and a pilgrim hat, holding a drumstick beside a pumpkin pie"
+christmas:
+  width: 275
+  alt: "Pixel-art corgi in rainbow glasses, headphones and a Santa hat, beside a decorated tree and a gift"
