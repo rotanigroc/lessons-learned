@@ -76,7 +76,7 @@ Both sit on the header rule and can be mixed across posts.
 | `jump-rope` | Skipping rope, grinning | Drills and routine practice | (none yet) |
 | `worn-out` | Panting with a towel and water bottle | Long slogs, marathon debugging sessions | (none yet) |
 | `tuning-gauge` | Wrench on a sparking speed gauge | Performance tuning, turning knobs for speed | (none yet) |
-| `pc-build` | Working inside an open water-cooled PC | Hardware builds and upgrades, new machines | (none yet) |
+| `pc-build` | Working inside an open water-cooled PC | Hardware builds and upgrades, new machines | A DNS ad blocker nobody has to babysit |
 | `rocket-boost` | Turbo badge beside a launching rocket | Big speedups, caches, fast launches | (none yet) |
 | `fixing-gear` | Mechanic's visor, fixing a gear among bolts | Repairs, fixing broken automation | (none yet) |
 | `trophy-chart` | Trophy beside a rising chart, confetti | Records and wins backed by numbers | (none yet) |
